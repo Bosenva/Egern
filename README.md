@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/Bosenva/Egern">GitHub</a> ·
   <a href="https://github.com/Bosenva/Egern/tree/main/Module">模块目录</a> ·
+    <a href="https://github.com/Bosenva/Egern/tree/main/Scripts">脚本目录</a> ·
   <a href="https://github.com/Bosenva/Egern/issues">问题反馈</a>
 </p>
 
