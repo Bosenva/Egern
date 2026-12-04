@@ -1,0 +1,65 @@
+name: EmbyPulse 签到
+description: 一个模块管两个 EmbyPulse 站：乐蛙（ue2.taotu.ink）与乐观（embyyh.dijia.de），每站有独立的开启开关、签到时间和随机时段。先开「开启 Cookie 抓取」，在 Safari 登录后各打开一次两个站抓取登录态
+author: 清欢
+env_schema:
+  CAPTURE_COOKIE:
+    name: 开启 Cookie 抓取
+    description: 打开后用 Safari 访问两个站（保持登录）即可分别抓取保存登录态，抓到后可以关掉
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  LW_ENABLE:
+    name: 乐蛙 · 开启签到
+    description: 只管乐蛙（ue2.taotu.ink），关闭后到点跳过
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  LW_CRON:
+    name: 乐蛙 · 签到时间
+    description: cron 格式手写，如 0 9 * * * 表示每天 9:00；脚本每分钟自检，到点执行一次。若下面填了随机时段，以随机时段为准
+    default_value: "0 9 * * *"
+  LW_RANDOM_RANGE:
+    name: 乐蛙 · 随机签到时段
+    description: 选择时段则每天在该时段内随机一分钟签到；选「关闭」则按上面的签到时间准点执行
+    default_value: "关闭"
+    options:
+      - "关闭"
+      - "00:00-1:00"
+      - "8:00-9:00"
+  LG_ENABLE:
+    name: 乐观 · 开启签到
+    description: 只管乐观（embyyh.dijia.de），关闭后到点跳过
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  LG_CRON:
+    name: 乐观 · 签到时间
+    description: cron 格式手写，如 0 9 * * * 表示每天 9:00；脚本每分钟自检，到点执行一次。若下面填了随机时段，以随机时段为准
+    default_value: "0 9 * * *"
+  LG_RANDOM_RANGE:
+    name: 乐观 · 随机签到时段
+    description: 选择时段则每天在该时段内随机一分钟签到；选「关闭」则按上面的签到时间准点执行
+    default_value: "关闭"
+    options:
+      - "关闭"
+      - "00:00-1:00"
+      - "8:00-9:00"
+scriptings:
+- http_request:
+    name: EP_Capture
+    match: ^https://(ue2\.taotu\.ink|embyyh\.dijia\.de)/
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/embypulseCK.js
+    timeout: 30
+- schedule:
+    name: EP_Checkin
+    cron: "* * * * *"
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/embypulse.js
+    timeout: 60
+mitm:
+  hostnames:
+    includes:
+    - ue2.taotu.ink
+    - embyyh.dijia.de

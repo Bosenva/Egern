@@ -1,0 +1,46 @@
+name: NodeSeek 签到
+description: NodeSeek 论坛每日自动签到领鸡腿。先开「开启 Cookie 抓取」并在 Safari 打开一次 nodeseek.com 抓取登录态，之后按设定时间自动签到；随机模式 1~10 个鸡腿，关闭随机固定 5 个
+author: 清欢
+icon: https://raw.githubusercontent.com/Bosenva/Egern/main/Module/nodeseek.png
+env_schema:
+  CAPTURE_COOKIE:
+    name: 开启 Cookie 抓取
+    description: 打开后用 Safari 访问 nodeseek.com（保持登录）即可抓取并保存登录态，抓到后可以关掉
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  NS_ENABLE:
+    name: 开启签到
+    description: 关闭后到点跳过，不执行签到
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NS_CRON:
+    name: 签到时间
+    description: cron 格式手写，如 0 8 * * * 表示每天 8:00；脚本每分钟自检，到点执行一次
+    default_value: "0 8 * * *"
+  RANDOM_MODE:
+    name: 随机鸡腿
+    description: 开启为随机 1~10 个鸡腿，关闭为固定 5 个
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+scriptings:
+- http_request:
+    name: NS_Capture
+    match: ^https://www\.nodeseek\.com/
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/nodeseekCK.js
+    timeout: 30
+- schedule:
+    name: NS_Checkin
+    cron: "* * * * *"
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/nodeseek.js
+    timeout: 60
+mitm:
+  hostnames:
+    includes:
+    - www.nodeseek.com
+    - nodeseek.com

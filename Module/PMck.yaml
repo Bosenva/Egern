@@ -1,0 +1,77 @@
+name: PingMe + WeTalk 双应用签到
+description: 提供 PingMe 与 WeTalk 双应用自动签到，签到通知含前后余额、本次收益、签到状态与视频完成数；所有参数都在模块设置中：Cookie 抓取开关、指定策略组、签到开关与签到时间间隔选项、最大视频次数
+env_schema:
+  CAPTURE_COOKIE:
+    name: 开启 Cookie 抓取
+    description: 首次使用时开启，再打开 PingMe / WeTalk 进入余额页触发一次请求即可入库，抓完请关闭，默认关闭
+    default_value: 关闭
+    options:
+      - 开启
+      - 关闭
+  POLICY_GROUP:
+    name: 指定策略组
+    description: 填哪个策略组，签到脚本的请求就跟随哪个（如 清欢）；留空则按主配置规则走，默认 PROXY
+    default_value: PROXY
+  PM_ENABLE:
+    name: PingMe 签到
+    description: PingMe 定时签到的开关，关闭后直接跳过、不发通知，默认开启
+    default_value: 开启
+    options:
+      - 开启
+      - 关闭
+  PM_INTERVAL:
+    name: PingMe 签到时间
+    description: 选择签到间隔，单位为小时；脚本每分钟对照一次、到点执行，整点执行，默认 3
+    default_value: "3"
+    options:
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+  WT_ENABLE:
+    name: WeTalk 签到
+    description: WeTalk 定时签到的开关，关闭后直接跳过、不发通知，默认开启
+    default_value: 开启
+    options:
+      - 开启
+      - 关闭
+  WT_INTERVAL:
+    name: WeTalk 签到时间
+    description: 选择签到间隔，单位为小时；脚本每分钟对照一次、到点执行，整点执行，默认 3
+    default_value: "3"
+    options:
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+  MAX_VIDEO:
+    name: 最大视频次数
+    description: 手动填写每次签到最多观看的视频次数（纯数字），不填默认 5 次
+    default_value: "5"
+author: 清欢
+scriptings:
+- http_request:
+    name: PM_Capture
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/pingmeCK.js
+    timeout: 120
+- http_request:
+    name: WT_Capture
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/wetalkCK.js
+    timeout: 120
+- schedule:
+    name: PM_Task
+    cron: "* * * * *"
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/pingme.js
+    timeout: 180
+- schedule:
+    name: WT_Task
+    cron: "* * * * *"
+    script_url: https://raw.githubusercontent.com/Bosenva/Egern/main/Scripts/wetalk.js
+    timeout: 180
+mitm:
+  hostnames:
+    includes:
+    - api.pingmeapp.net
+    - api.wetalkapp.com
