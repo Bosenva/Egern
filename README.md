@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/Bosenva/Egern">GitHub</a> ·
-  <a href="https://github.com/Bosenva/Egern/tree/main/Egern">模块目录</a> ·
+  <a href="https://github.com/Bosenva/Egern/tree/main/Module">模块目录</a> ·
   <a href="https://github.com/Bosenva/Egern/issues">问题反馈</a>
 </p>
 
@@ -29,6 +29,27 @@
 - **独立控制**：功能开关、执行时间及相关参数均可独立配置。
 - **通知克制**：减少无意义的重复通知，重要状态及时提醒。
 - **持续维护**：根据实际使用情况不断优化和完善。
+
+---
+
+## 🗂️ 仓库结构
+
+本仓库按用途分为两个文件夹：模块本体放在 `Module`，脚本文件放在 `Scripts`，模块通过链接引用脚本。
+
+```
+Egern/
+├── Module/          # 模块本体（在 Egern 里导入的就是这里的 YAML）
+│   ├── PMck.yaml
+│   ├── NodeSeek.yaml
+│   ├── EmbyPulse.yaml
+│   └── nodeseek.png    # NodeSeek 模块图标
+├── Scripts/         # 全部脚本（签到脚本 + Cookie 抓取脚本）
+│   ├── pingme.js / pingmeCK.js
+│   ├── wetalk.js / wetalkCK.js
+│   ├── nodeseek.js / nodeseekCK.js
+│   └── embypulse.js / embypulseCK.js
+└── README.md
+```
 
 ---
 
