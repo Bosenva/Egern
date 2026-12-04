@@ -1,7 +1,6 @@
 name: NodeSeek 签到
 description: NodeSeek 论坛每日自动签到领鸡腿。先开「开启 Cookie 抓取」并在 Safari 打开一次 nodeseek.com 抓取登录态，之后按设定时间自动签到；随机模式 1~10 个鸡腿，关闭随机固定 5 个
 author: 清欢
-icon: https://raw.githubusercontent.com/Bosenva/Egern/main/Module/nodeseek.png
 env_schema:
   CAPTURE_COOKIE:
     name: 开启 Cookie 抓取
