@@ -1,1 +1,0 @@
-# egern-scripts
