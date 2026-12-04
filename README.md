@@ -60,12 +60,3 @@ Egern/
 - 使用者应自行承担使用本项目产生的相关风险。
 - 如相关服务规则或接口发生变化，模块可能无法正常运行。
 
----
-
-<p align="center">
-  <strong>🐿️ Qinghuan's Egern Modules</strong>
-  <br>
-  <sub>Keep It Simple · Keep It Useful</sub>
-  <br><br>
-  如果这些模块对你有所帮助，欢迎 Star ⭐
-</p>
