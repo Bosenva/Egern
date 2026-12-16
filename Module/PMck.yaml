@@ -49,6 +49,7 @@ env_schema:
     description: 手动填写每次签到最多观看的视频次数（纯数字），不填默认 5 次
     default_value: "5"
 author: 清欢
+homepage: https://github.com/Bosenva/Egern
 scriptings:
 - http_request:
     name: PM_Capture

@@ -1,6 +1,7 @@
 name: EmbyPulse 签到
 description: 一个模块管两个 EmbyPulse 站：乐蛙（ue2.taotu.ink）与乐观（embyyh.dijia.de），每站有独立的开启开关、签到时间和随机时段。先开「开启 Cookie 抓取」，在 Safari 登录后各打开一次两个站抓取登录态
 author: 清欢
+homepage: https://github.com/Bosenva/Egern
 env_schema:
   CAPTURE_COOKIE:
     name: 开启 Cookie 抓取
