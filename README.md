@@ -110,38 +110,6 @@ NodeSeek 论坛自动签到模块，支持 Cookie 自动抓取及自定义签到
 
 ---
 
-### 03. EmbyPulse · 每日签到
-
-<sub>乐蛙 · 乐观 · 每日积分领取</sub>
-
-一个模块同时支持两个 EmbyPulse 站点，分别管理签到任务及运行设置。
-
-**支持站点**
-- 🐸 乐蛙：ue2.taotu.ink
-- 😊 乐观：embyyh.dijia.de
-
-**主要功能**
-- 每日自动签到。
-- 独立站点配置。
-- 随机时间签到。
-- 签到奖励及余额通知。
-- 已签到状态识别。
-
-**可配置项目**
-
-每个站点均可独立设置：
-- 自动签到开关。
-- 自定义 Cron 签到时间。
-- 随机签到时段。
-
-随机签到支持关闭随机或选择指定时间区间，在选定时段内随机执行。
-
-**模块地址**
-
-[EmbyPulse.yaml](https://raw.githubusercontent.com/Bosenva/Egern/main/Module/EmbyPulse.yaml)
-
----
-
 ## 🚀 安装与使用
 
 ### 安装模块
