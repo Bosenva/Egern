@@ -40,13 +40,11 @@
 Egern/
 ├── Module/          # 模块本体（在 Egern 里导入的就是这里的 YAML）
 │   ├── PMck.yaml
-│   ├── NodeSeek.yaml
-│   └── EmbyPulse.yaml
+│   └── NodeSeek.yaml
 ├── Scripts/         # 全部脚本（签到脚本 + Cookie 抓取脚本）
 │   ├── pingme.js / pingmeCK.js
 │   ├── wetalk.js / wetalkCK.js
-│   ├── nodeseek.js / nodeseekCK.js
-│   └── embypulse.js / embypulseCK.js
+│   └── nodeseek.js / nodeseekCK.js
 └── README.md
 ```
 
